@@ -20,7 +20,7 @@ const V = {
 const el = {
   form: $("#form"), camId: $("#camId"), pass: $("#pass"), passField: $("#passField"),
   formMsg: $("#formMsg"), waitText: $("#waitText"), cancelBtn: $("#cancelBtn"),
-  box: $("#box"), video: $("#video"), overlay: $("#overlay"), frameAge: $("#frameAge"),
+  box: $("#box"), video: $("#video"), overlay: $("#overlay"), frameAge: $("#frameAge"), resolution: $("#resolution"),
   muteBtn: $("#muteBtn"), fsBtn: $("#fsBtn"), stopWatch: $("#stopWatch"),
   errMsg: $("#errMsg"), backBtn: $("#backBtn")
 };
@@ -196,6 +196,8 @@ setInterval(() => {
   if (!V.live) return;
   const age = (Date.now() - V.lastFrame) / 1000;
   el.frameAge.textContent = age < 2 ? "Frame terbaru" : `Frame terakhir ${Math.round(age)} dtk lalu`;
+  const { videoWidth: w, videoHeight: h } = el.video;
+  el.resolution.textContent = w && h ? `${w}×${h}` : "";
   if (age > 8 && document.visibilityState === "visible") reconnect();
 }, 1000);
 

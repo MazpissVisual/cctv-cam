@@ -3,16 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f14">
   <title>CCTV HP</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <main class="wrap">
-    <h1>CCTV HP</h1>
-    <p class="muted">Ubah HP Android jadi kamera pengawas live yang bisa ditonton lewat browser, tanpa instal aplikasi dan tanpa server.</p>
-    <a class="btn primary" href="camera.html">Jadikan HP ini kamera</a>
-    <a class="btn" href="watch.html">Tonton kamera</a>
-    <p class="muted" style="margin-top:24px;font-size:.85rem">Gunakan hanya di area milik sendiri dan beri tahu orang yang terekam.</p>
+    <header class="top">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3z"/><rect x="2" y="6" width="13" height="12" rx="2"/></svg></span>
+        CCTV HP
+      </a>
+    </header>
+
+    <h1 class="page-title">Jadikan HP sebagai kamera pengawas</h1>
+    <p class="lead">Siaran live langsung dari HP ke browser penonton. Tanpa instal aplikasi, tanpa server sendiri.</p>
+
+    <div class="choices">
+      <a class="choice primary" href="camera.html">
+        <span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M11 18h2"/></svg></span>
+        <span>
+          <h2>Jadikan HP ini kamera</h2>
+          <p>Buka di Chrome Android, lalu mulai siaran dan bagikan link.</p>
+        </span>
+      </a>
+      <a class="choice" href="watch.html">
+        <span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <span>
+          <h2>Tonton kamera</h2>
+          <p>Masukkan ID kamera, atau buka link yang dibagikan pemilik.</p>
+        </span>
+      </a>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Cara kerja</h2>
+      <ol class="steps">
+        <li><strong>Buka halaman kamera di HP.</strong> Pilih mode Publik atau Privat, lalu tekan Mulai.</li>
+        <li><strong>Bagikan link.</strong> Penonton membuka link di browser apa pun dan video langsung tampil.</li>
+        <li><strong>Video mengalir langsung</strong> dari HP ke penonton (peer-to-peer), terenkripsi di jalur.</li>
+      </ol>
+    </div>
+
+    <p class="footnote">Gunakan hanya di area milik sendiri dan beri tahu orang yang terekam.</p>
   </main>
 </body>
 </html>

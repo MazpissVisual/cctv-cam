@@ -25,7 +25,9 @@ const S = {
   retryTimer: null,
   startTimer: null,
   cleanTimer: null,
-  wake: null
+  wake: null,
+  startedAt: 0,
+  uptimeTimer: null
 };
 
 const el = {
@@ -37,6 +39,7 @@ const el = {
   accessLabel: $("#accessLabel"), camId: $("#camId"), camPass: $("#camPass"), passRow: $("#passRow"),
   camLink: $("#camLink"), copyLink: $("#copyLink"), copyPass: $("#copyPass"),
   viewerCount: $("#viewerCount"), battery: $("#battery"),
+  uptime: $("#uptime"), turnChip: $("#turnChip"), previewHint: $("#previewHint"), passLabel: $("#passLabel"),
   kickBtn: $("#kickBtn"), stopBtn: $("#stopBtn"), errMsg: $("#errMsg"), retryBtn: $("#retryBtn")
 };
 
@@ -296,9 +299,21 @@ function showLiveView() {
   const link = watchUrl(S.id);
   el.camLink.textContent = link;
   el.passRow.hidden = S.access !== "private";
+  el.passLabel.hidden = S.access !== "private";
   el.copyPass.hidden = S.access !== "private";
   el.camPass.textContent = S.pass;
   el.qualityLive.value = S.quality;
+  el.turnChip.textContent = hasTurn() ? "Aktif" : "Tidak ada";
+  S.startedAt = Date.now();
+  clearInterval(S.uptimeTimer);
+  const tick = () => {
+    const t = Math.floor((Date.now() - S.startedAt) / 1000);
+    const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), sec = t % 60;
+    const pad = (n) => String(n).padStart(2, "0");
+    el.uptime.textContent = h ? `${h}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+  };
+  tick();
+  S.uptimeTimer = setInterval(tick, 1000);
   updateCount();
   setView("live");
 }
@@ -308,6 +323,7 @@ function cleanup() {
   clearTimeout(S.retryTimer);
   clearTimeout(S.startTimer);
   clearInterval(S.cleanTimer);
+  clearInterval(S.uptimeTimer);
   for (const [vid, entry] of [...S.viewers]) removeViewer(vid, entry);
   const peer = S.peer;
   S.peer = null;
@@ -315,6 +331,7 @@ function cleanup() {
   S.stream?.getTracks().forEach((t) => t.stop());
   S.stream = null;
   el.preview.srcObject = null;
+  el.previewHint.hidden = false;
   S.wake?.release().catch(() => {});
   S.wake = null;
   S.pass = "";
@@ -365,6 +382,7 @@ async function start() {
     if (!S.stopped) failStart("Kamera berhenti (dipakai aplikasi lain atau dicabut). Coba lagi.");
   });
   el.preview.srcObject = S.stream;
+  el.previewHint.hidden = true;
   el.preview.play().catch(() => {});
 
   S.id = custom || randomCameraId();
