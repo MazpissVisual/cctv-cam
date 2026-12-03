@@ -4,8 +4,18 @@ export const CONFIG = {
   iceServers: [
     { urls: "stun:stun.l.google.com:19302" },
     { urls: "stun:stun1.l.google.com:19302" },
-    // Isi dari layanan TURN gratis (lihat README). Entri dengan "HOST" dianggap belum diisi.
-    { urls: ["turn:HOST:80", "turns:HOST:443?transport=tcp"], username: "USERNAME", credential: "CREDENTIAL" }
+    { urls: "stun:stun.relay.metered.ca:80" },
+    // TURN gratis (Metered). Entri dengan "HOST"/"USERNAME"/"CREDENTIAL" dianggap belum diisi.
+    {
+      urls: [
+        "turn:global.relay.metered.ca:80",
+        "turn:global.relay.metered.ca:80?transport=tcp",
+        "turn:global.relay.metered.ca:443",
+        "turns:global.relay.metered.ca:443?transport=tcp"
+      ],
+      username: "dac87bda1d30690c5788bf57",
+      credential: "fgCbBTX/YbMcgWHZ"
+    }
   ],
   maxViewers: 5,
   defaultAccess: "public",          // "public" | "private"
