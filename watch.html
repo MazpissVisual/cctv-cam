@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tonton - CCTV HP</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Tonton kamera</h1>
+
+    <!-- Form -->
+    <section data-view="form">
+      <form id="form" autocomplete="off">
+        <div class="field">
+          <label for="camId">ID kamera</label>
+          <input id="camId" type="text" maxlength="32" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="field" id="passField" hidden>
+          <label for="pass">Passcode</label>
+          <input id="pass" type="password" inputmode="numeric" maxlength="12" autocomplete="off">
+        </div>
+        <p id="formMsg" class="note err" hidden></p>
+        <button class="btn primary" type="submit">Tonton</button>
+      </form>
+    </section>
+
+    <!-- Menunggu / menyambung -->
+    <section data-view="wait" class="center">
+      <div class="spinner"></div>
+      <p id="waitText">Menyambung ke kamera…</p>
+      <button id="cancelBtn" class="btn" type="button">Batal</button>
+    </section>
+
+    <!-- Live -->
+    <section data-view="live">
+      <div class="video-box" id="box">
+        <video id="video" autoplay playsinline muted></video>
+        <span id="liveBadge" class="badge live">LIVE</span>
+        <div id="overlay" class="overlay" hidden>Terputus, menyambung ulang…</div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <span class="muted" id="frameAge">-</span>
+        <span>
+          <button id="muteBtn" class="btn small" type="button">Suara: mati</button>
+          <button id="fsBtn" class="btn small" type="button">Layar penuh</button>
+        </span>
+      </div>
+      <button id="stopWatch" class="btn" type="button">Berhenti menonton</button>
+    </section>
+
+    <!-- Error -->
+    <section data-view="error">
+      <div class="note err" id="errMsg"></div>
+      <button id="backBtn" class="btn primary" type="button">Kembali</button>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"
+          integrity="sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR"
+          crossorigin="anonymous"></script>
+  <script type="module" src="js/watch.js"></script>
+</body>
+</html>

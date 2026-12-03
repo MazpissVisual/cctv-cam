@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kamera - CCTV HP</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="row">
+      <h1>Kamera</h1>
+      <span id="badge" class="badge" hidden></span>
+    </div>
+
+    <div id="turnWarn" class="note warn" hidden>Tanpa TURN: koneksi dari data seluler mungkin gagal.</div>
+    <div id="wakeWarn" class="note warn" hidden>Wake Lock tidak didukung. Matikan auto-lock layar secara manual.</div>
+    <div id="batWarn" class="note err" hidden>Baterai di bawah 20% dan tidak dicas. Sambungkan charger.</div>
+
+    <div class="video-box preview-box">
+      <video id="preview" playsinline muted autoplay></video>
+    </div>
+
+    <!-- Siap -->
+    <section data-view="ready">
+      <div class="field">
+        <label>Mode akses</label>
+        <div class="radios">
+          <label><input type="radio" name="access" value="public" checked>Publik</label>
+          <label><input type="radio" name="access" value="private">Privat</label>
+        </div>
+        <p class="muted" id="accessHint" style="font-size:.85rem;margin-top:6px"></p>
+      </div>
+
+      <div class="field">
+        <label for="customId">ID kamera (opsional)</label>
+        <input id="customId" type="text" maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="kosongkan untuk ID acak, mis. cctv-arindama">
+      </div>
+
+      <div class="field">
+        <label for="quality">Kualitas</label>
+        <select id="quality">
+          <option value="normal">Normal (720p, 800 kbps)</option>
+          <option value="hemat">Hemat (480p, 400 kbps)</option>
+        </select>
+      </div>
+
+      <label class="check"><input id="audio" type="checkbox"> Aktifkan audio (default mati)</label>
+
+      <label class="check" id="consentRow"><input id="consent" type="checkbox"> Saya paham siapa pun yang punya link bisa melihat siaran ini, dan kamera ini berada di area milik saya.</label>
+
+      <button id="startBtn" class="btn primary" type="button">Mulai</button>
+      <p id="startMsg" class="note err" hidden></p>
+    </section>
+
+    <!-- Menyiarkan -->
+    <section data-view="live">
+      <div class="card">
+        <div class="row"><strong>Sedang menyiarkan</strong><span id="accessLabel" class="muted"></span></div>
+        <div class="row"><span class="muted">ID</span><span id="camId" class="mono"></span></div>
+        <div class="row" id="passRow"><span class="muted">Passcode</span><span id="camPass" class="mono big"></span></div>
+        <div class="field">
+          <label>Link penonton</label>
+          <div class="mono" id="camLink" style="font-size:.85rem"></div>
+        </div>
+        <div class="row">
+          <button id="copyLink" class="btn small" type="button">Salin link</button>
+          <button id="copyPass" class="btn small" type="button">Salin passcode</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row"><span>Penonton aktif</span><strong id="viewerCount">0</strong></div>
+        <div class="row"><span>Baterai</span><strong id="battery">-</strong></div>
+        <div class="field">
+          <label for="qualityLive">Kualitas</label>
+          <select id="qualityLive">
+            <option value="normal">Normal (720p, 800 kbps)</option>
+            <option value="hemat">Hemat (480p, 400 kbps)</option>
+          </select>
+        </div>
+      </div>
+      <p class="muted" style="font-size:.9rem">Biarkan tab ini terbuka di depan dan HP tetap dicas.</p>
+      <button id="kickBtn" class="btn" type="button">Putus semua penonton</button>
+      <button id="stopBtn" class="btn danger" type="button">Stop</button>
+    </section>
+
+    <!-- Error -->
+    <section data-view="error">
+      <div class="note err" id="errMsg"></div>
+      <button id="retryBtn" class="btn primary" type="button">Coba lagi</button>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"
+          integrity="sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR"
+          crossorigin="anonymous"></script>
+  <script type="module" src="js/camera.js"></script>
+</body>
+</html>
